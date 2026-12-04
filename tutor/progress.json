@@ -121,8 +121,7 @@
   "workspace": ".",
   "current": {
     "unit": 12.5,
-    "mission": "S-9"
-    "mission": "S-11"
+    "mission": "S-14"
   },
   "weak": [
     "원본 값 그대로 쓰기 (보이는 차이는 값이 아니라 원인을 찾아 고치기)"
@@ -466,7 +465,6 @@
           "feedback": [
             "시도 1 (2026-12-03): 값은 맞음. Swiper CSS가 넣는 버튼 margin-top -22px · 점 margin 0 4px 때문에 원본과 다름",
             "시도 2 (2026-12-03): Swiper svg fill: currentColor로 모든 이전·다음 아이콘 안이 채워짐 → 공통 규칙 fill: none",
-            "시도 3 (2026-12-03): 통과. 버튼·점 margin 0, 점 간격 8, 아이콘 채움 없음, 영역 높이 744.8 원본과 같음. 보완: 버튼 top: auto → 2px 내려감(원본 top 0)"
             "시도 3 (2026-12-03): 통과. 버튼·점 margin 0, 점 간격 8, 아이콘 채움 없음, 영역 높이 744.8 원본과 같음. 보완: 버튼 top: auto → 2px 내려감(원본 top 0)",
             "보완 (2026-12-03): 이전·다음 top: 0 → 버튼 위치 원본과 같음(묶음 위 0, 점 14). 원본 작성값은 bottom: 4px + top: auto(결과 같음)"
           ]
@@ -521,6 +519,70 @@
             ".trend-img: block, 높이 302, overflow hidden; img 100%·cover",
             ".tit: 높이 108, 배경 #fff, 아래 모서리 8, relative, overflow hidden",
             "strong: absolute 좌우 24, top 50% + translateY(-50%), 20px·600·30px·-0.02em·#3D3D43, 2줄 말줄임 max-height 60, keep-all"
+          ],
+          "status": "done",
+          "optional": true,
+          "hints": 0,
+          "attempts": 2,
+          "answer_seen": false,
+          "feedback": [
+            "시도 1 (2026-12-04): 슬라이드 302×410·간격 24·아치·drop-shadow·사진 302·글자 칸 108·제목 세로 가운데 통과. 보완: a 너비 297.3(슬라이드가 flex라 줄어듦 → 너비 100%), 제목 색 #29292C → #3D3D43, max-height 60 없음. 참고: 모서리 999px(토큰)도 화면 결과는 500px와 같음(151px로 줄어듦), 줄 간격 30px는 body 1.5 상속으로 우연히 같음",
+            "시도 2 (2026-12-04): 통과. a 302(너비 100%), 제목 254×60 · #3D3D43 · max-height 60 원본과 같음"
+          ],
+          "done_at": "2026-12-04"
+        },
+        {
+          "id": "S-12",
+          "title": "색다른 주제 이전·다음 버튼·숫자·진행 막대",
+          "area": "색다른 주제",
+          "criteria": [
+            ".page-btn: relative, 너비 1280(var(--layout-max)) 가운데, 아래 안쪽 4px",
+            "이전: absolute 오른쪽 44 · 아래 4, 다음: absolute 오른쪽 0 · 아래 4, 32×32 원형 #fff 테두리 1px #949499, margin 0 (Swiper CSS 덮어쓰기)",
+            "아이콘 span 16×16 안에 svg 14×14, 선 #3D3D43 2.5px, svg에 lt 90deg / rt -90deg (2026-12-04 다시 측정)",
+            ".pagination-progress: flex, 세로 가운데, 왼쪽 정렬, gap 12, 높이 29, 위 바깥 29",
+            ".pagination-fraction: flex, 배경 #333, 모서리 100px, 좌우 9px, 15px·700·줄 간격 29px·#8E8E8E; strong #fff 오른쪽 3px; span #D6D6E2 왼쪽 3px",
+            "진행 막대: 120×6, #EAEAEA, 모서리 50px, relative, overflow hidden (Swiper absolute·4px 덮어쓰기), 채움 #474747 모서리 100px",
+            "영역 높이 605 (원본 1920 측정)"
+          ],
+          "status": "done",
+          "done_at": "2026-12-04",
+          "optional": true,
+          "hints": 0,
+          "attempts": 1,
+          "answer_seen": true,
+          "feedback": [
+            "1차: Swiper 버튼 left·top·margin·44px 덮어쓰기 누락, 배경 #fff, svg 14, 굵기 700, 숫자 칸 자간 normal — 학생 요청으로 정답 공개",
+            "2차: 원본과 나란히 측정 — 버튼·아이콘·막대 위치 일치, 숫자 칸 폭 53 (원본 54.3, 굵기·자간 차이는 글꼴 정리 때)"
+          ]
+        },
+        {
+          "id": "S-13",
+          "title": "축제·공연·행사 클래스 이름 붙이기",
+          "area": "축제·공연·행사",
+          "criteria": [
+            "케밥 케이스, 원본 구조 이름 참고 (docs/reference/festival.md)",
+            "Swiper 구조 클래스: swiper > swiper-wrapper > swiper-slide (12장), swiper-button-prev/next, 진행 막대 swiper-pagination",
+            "색다른 주제와 같은 모양(버튼·숫자·막대)은 같은 클래스 이름 다시 쓰기"
+          ],
+          "status": "done",
+          "optional": true,
+          "hints": 0,
+          "attempts": 0,
+          "answer_seen": true,
+          "feedback": [
+            "학생 요청으로 Claude 작성: ongoing-event, more-view, icon-pg-chevron-md rt, sw-ongoing-event, event-img, date, 버튼·숫자·막대는 색다른 주제 이름 그대로"
+          ],
+          "done_at": "2026-12-04"
+        },
+        {
+          "id": "S-14",
+          "title": "축제·공연·행사 영역·제목·더보기",
+          "area": "축제·공연·행사",
+          "criteria": [
+            ".ongoing-event: 최대 1280 가운데, relative, 위 바깥 72 · 위 안쪽 72, 위 테두리 1px #E9E9F4",
+            "h3: 26px·400·130%·-0.02em·#29292C, 아래 안쪽 32; strong 800",
+            ".more-view: absolute 오른쪽 0 · 위 77, flex 세로 가운데 gap 4, 18px·700·줄 간격 24·#717171",
+            "더보기 아이콘: 20×20, 선 #71717C 2.3px, svg -90deg"
           ],
           "status": "doing",
           "optional": true,
