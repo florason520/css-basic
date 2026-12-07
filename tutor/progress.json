@@ -121,7 +121,7 @@
   "workspace": ".",
   "current": {
     "unit": 12.5,
-    "mission": "S-14"
+    "mission": "S-18"
   },
   "weak": [
     "원본 값 그대로 쓰기 (보이는 차이는 값이 아니라 원인을 찾아 고치기)"
@@ -584,12 +584,103 @@
             ".more-view: absolute 오른쪽 0 · 위 77, flex 세로 가운데 gap 4, 18px·700·줄 간격 24·#717171",
             "더보기 아이콘: 20×20, 선 #71717C 2.3px, svg -90deg"
           ],
-          "status": "doing",
+          "status": "done",
+          "optional": true,
+          "hints": 0,
+          "attempts": 2,
+          "answer_seen": false,
+          "feedback": [
+            "시도 1 (2026-12-07): 영역 여백·테두리·제목 크기/굵기/줄 간격·더보기 위치·아이콘 크기 통과. 보완: h3 letter-spacing에 --lh-base(1.5, 단위 없음 → 무효) → body에서 -0.32px 물려받음 (원본 -0.52 = --ls-base), 더보기 자간 normal, 아이콘 선 #71717C (currentColor는 #717171). 굵기 600은 글꼴 정리 때",
+            "시도 2 (2026-12-07): 통과. 제목 자간 -0.52px, 더보기 자간 normal·너비 70.7, 아이콘 선 #71717C 원본과 같음. 남은 것: 글자색까지 #71717C로 바뀜 (원본 글자 #717171 · 선 #71717C) — 색 두 줄 맞바꾸기"
+          ],
+          "done_at": "2026-12-07"
+        },
+        {
+          "id": "S-15",
+          "title": "축제·공연·행사 카드 (사진·제목·날짜)",
+          "area": "축제·공연·행사",
+          "criteria": [
+            ".swiper-slide 너비 302 (CSS) — 높이는 내용으로 491",
+            "a: block, relative",
+            ".event-img: block, 높이 426, 모서리 6, overflow hidden; img 100%·cover",
+            "strong: block, 위 13 · 아래 8, 20px·600·140%·-0.02em·#29292C, 한 줄 말줄임",
+            ".date: block, 16px·400·줄 간격 1·-0.02em·#58585F",
+            "JS: centeredSlides 없음 (원본) → 첫 카드 x 0, 두 번째 x 326"
+          ],
+          "status": "done",
+          "optional": true,
+          "hints": 0,
+          "attempts": 1,
+          "answer_seen": true,
+          "feedback": [
+            "2026-12-07 카드 위치 정답 공개(학생 요청): centeredSlides 지우기 → 첫 카드 x 489 → 0. a 너비 100% 필요 (298.2·301로 줄어든 카드 있음)",
+            "2026-12-07 정렬·말줄임 정답 공개(학생 요청): swiper.css 데모 .swiper-slide text-align center 상속 → 슬라이드에 text-align left, strong은 nowrap+overflow+ellipsis",
+            "시도 1 (2026-12-07): 통과. 카드 x 0·326·652·978, a 302×491, 사진 302×426 모서리 6, 제목 20px·600·28px·-0.4px·왼쪽·한 줄 말줄임, 날짜 16px·#58585F 원본과 같음"
+          ],
+          "done_at": "2026-12-07"
+        },
+        {
+          "id": "S-16",
+          "title": "축제·공연·행사 이전·다음 버튼·숫자·진행 막대",
+          "area": "축제·공연·행사",
+          "criteria": [
+            ".sw-ongoing-event: position static (Swiper relative 덮어쓰기) → 버튼 기준이 .ongoing-event",
+            "이전: absolute 오른쪽 44 · 아래 0, 다음: 오른쪽 0 · 아래 0, top·left auto, margin 0, 32×32 (Swiper 값 덮어쓰기)",
+            "버튼·아이콘·숫자·막대 모양은 색다른 주제와 같음 (선택자 묶기 가능)",
+            ".pagination-progress: 위 바깥 29, 높이 29 → 영역 높이 687.8"
+          ],
+          "status": "done",
+          "optional": true,
+          "hints": 0,
+          "attempts": 2,
+          "answer_seen": true,
+          "feedback": [
+            "시도 1 (2026-12-07): static·영역 높이 687.8·버튼 x·모양·아이콘·숫자·막대 줄 y 통과, S-14 더보기 색 보완 완료. 보완: 버튼 bottom 4(색다른 주제 값 복사) → 원본 0 (y 651.8 vs 655.8), 숫자 칸 자간 --ls-base → normal (폭 53.1 vs 54.3, 막대 x 65.1 vs 66.3)",
+            "2026-12-07 정답 공개(학생 요청): 버튼 bottom 0, 숫자 칸 letter-spacing normal",
+            "시도 2 (2026-12-07): 통과. 버튼 y 655.8, 숫자 칸 54.3, 막대 x 66.3, 영역 687.8 — 원본과 숫자·확대 화면 모두 같음. 축제·공연·행사 영역 완성"
+          ],
+          "done_at": "2026-12-07"
+        },
+        {
+          "id": "S-17",
+          "title": "이벤트 클래스 이름 + 빈 선택자",
+          "area": "이벤트",
+          "criteria": [
+            "학생 요청으로 Claude 작성: main-event, sw-main-event, event-img, em.is-winner, date, more-view, 버튼·숫자·막대는 축제와 같은 이름",
+            "style.css에 빈 선택자 미리 작성"
+          ],
+          "status": "done",
           "optional": true,
           "hints": 0,
           "attempts": 0,
-          "answer_seen": false,
-          "feedback": []
+          "answer_seen": true,
+          "done_at": "2026-12-07",
+          "feedback": [
+            "학생 요청으로 Claude 작성"
+          ]
+        },
+        {
+          "id": "S-18",
+          "title": "이벤트 영역·제목·더보기",
+          "area": "이벤트",
+          "criteria": [
+            ".main-event: 최대 1304 가운데, relative, 위 바깥 72 · 테두리 1px #E9E9F4 · 위 안쪽 72",
+            "h3: 좌우 바깥 12, 26px·800·130%·-0.02em·#29292C",
+            ".more-view: 위치만 (absolute 오른쪽 12 · 위 77) — 모양은 components.css",
+            "영역 높이는 카드·페이지 표시까지 끝나야 603.8",
+            "리팩토링 후: 이벤트 카드는 components.css .card-boxed/.card-badge 빈 선택자를 채우고, 사진 높이는 .sw-main-event .swiper-slide { --card-img-h: 302px }"
+          ],
+          "status": "doing",
+          "optional": true,
+          "hints": 0,
+          "attempts": 1,
+          "answer_seen": true,
+          "feedback": [
+            "시도 1 (2026-12-07): 영역 1304·위 72·테두리·relative, h3 x 12·26px·800·색, 더보기 x 1221.3·y 78 원본과 같음. 남은 것: h3 줄 간격(--lh-title)·자간(--ls-base) 없음 → 높이 39 (원본 33.8), 자간 -0.32 (원본 -0.52). max-width 1304 숫자 그대로(한 곳만 써서 OK). 이벤트 Swiper JS 아직 없음",
+            "2026-12-07 정답 공개(학생 요청): h3 line-height var(--lh-title), letter-spacing var(--ls-base)"
+            "2026-12-07 정답 공개(학생 요청): h3 line-height var(--lh-title), letter-spacing var(--ls-base)",
+            "2026-12-07 커밋 6546693 확인: h3 line-height가 --lh-tight(1.2 → 31.2px)로 들어감. 원본은 --lh-title(1.3 → 33.8px) — 다음 시간 확인"
+          ]
         }
       ]
     },
@@ -1006,6 +1097,20 @@
           "feedback": []
         }
       ]
+    }
+  ],
+  "refactor": [
+    {
+      "date": "2026-12-07",
+      "by": "Claude (학생 요청)",
+      "what": "css/components.css 생성: .btn-pg-icon-full-xs, .icon-pg-chevron-xs, .pagination-progress/.pagination-fraction/진행 막대, .more-view. 영역 규칙은 위치만 남김. AI·여행 코스 테두리를 div→button으로 옮김(겉모습 같음), 여행 코스 svg 16→14(원본), 회전 span→svg(원본)",
+      "check": "기준값 94개 비교: 의도한 변화 외 차이 없음"
+    },
+    {
+      "date": "2026-12-07",
+      "by": "Claude (학생 요청)",
+      "what": "P-1 토큰(gray-10/30/60/80, blue-400, space-section, radius-md), P-2 --btn-size, P-4 카드 부품 .card/.card-img/.card-title/.card-date/.card-badge/.card-boxed (축제·이벤트 HTML 클래스 변경). P-3은 7단계 직전. 계획: docs/refactor-plan.md",
+      "check": "기준값 83개 비교: 축제·AI·여행 코스·색다른 주제 차이 없음, 이벤트만 카드 모양 적용(의도)"
     }
   ]
 }

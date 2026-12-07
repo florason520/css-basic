@@ -12,4 +12,3 @@ const swOngoingEvent = new Swiper(".sw-ongoing-event", {
     prevEl: ".sw-ongoing-event .swiper-button-prev",
   },
 });
-
