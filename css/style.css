@@ -1007,44 +1007,24 @@ sw-main-event {
 .sw-main-event .swiper-slide {
   --card-img-h: 302px;
 }
-.sw-main-event .swiper-slide .card-boxed {
-  height: 407px;
-  background-color: var(--color-white);
-  border-radius: var(--radius-md);
-  filter: drop-shadow(0 0 5px rgba(26, 26, 26, 0.08));
-}
-.sw-main-event .swiper-slide .card-boxed:hover {
-  filter: drop-shadow(0 0 5px rgba(26, 26, 26, 0.2));
-}
-.sw-main-event .swiper-slide .card-boxed .card-img {
-  border-radius: var(--radius-md) var(--radius-md) 0 0;
-}
-.sw-main-event .swiper-slide .card-boxed .card-img .card-badge {
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  display: inline-flex;
-  height: 24px;
-  padding: 0 6px;
-  border-top-right-radius: 3px;
-  font-size: var(--fs-sm);
-  font-weight: var(--fw-semibold);
-  line-height: 24px;
-  color: var(--color-white);
-  background-color: #007cff;
-}
-.sw-main-event .swiper-slide .card-boxed .card-img .card-badge.is-winner {
-  background-color: #58585f;
-}
-.sw-main-event .swiper-slide .card-boxed .card-title {
-  padding: 0 20px;
-}
-.sw-main-event .swiper-slide .card-boxed .card-date {
-  padding: 0 20px;
-}
 .sw-main-event .swiper-button-prev {
+  position: absolute;
+  right: 56px;
+  left: auto;
+  top: auto;
+  bottom: 0;
+  width: 32px;
+  height: 32px;
+  margin: 0;
 }
 .sw-main-event .swiper-button-next {
+  position: absolute;
+  right: 12px;
+  top: auto;
+  bottom: 0;
+  width: 32px;
+  height: 32px;
+  margin: 0;
 }
 /* 버튼 모양·아이콘, 숫자·진행 막대는 components.css — 위치만 위 두 규칙에 */
 /* main styling end */
