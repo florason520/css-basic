@@ -998,13 +998,50 @@ button:focus-visible {
   top: 77px;
 }
 
-.sw-main-event {
+sw-main-event {
+  position: static;
+  padding: 32px 12px 0;
 }
 /* 카드는 components.css (.card) — 흰 상자 모양(.card-boxed)·이름표(.card-badge)도 components.css에서 채워요
    여기는 사진 높이 변수만 (--card-img-h) */
 .sw-main-event .swiper-slide {
+  --card-img-h: 302px;
 }
-
+.sw-main-event .swiper-slide .card-boxed {
+  height: 407px;
+  background-color: var(--color-white);
+  border-radius: var(--radius-md);
+  filter: drop-shadow(0 0 5px rgba(26, 26, 26, 0.08));
+}
+.sw-main-event .swiper-slide .card-boxed:hover {
+  filter: drop-shadow(0 0 5px rgba(26, 26, 26, 0.2));
+}
+.sw-main-event .swiper-slide .card-boxed .card-img {
+  border-radius: var(--radius-md) var(--radius-md) 0 0;
+}
+.sw-main-event .swiper-slide .card-boxed .card-img .card-badge {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  display: inline-flex;
+  height: 24px;
+  padding: 0 6px;
+  border-top-right-radius: 3px;
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
+  line-height: 24px;
+  color: var(--color-white);
+  background-color: #007cff;
+}
+.sw-main-event .swiper-slide .card-boxed .card-img .card-badge.is-winner {
+  background-color: #58585f;
+}
+.sw-main-event .swiper-slide .card-boxed .card-title {
+  padding: 0 20px;
+}
+.sw-main-event .swiper-slide .card-boxed .card-date {
+  padding: 0 20px;
+}
 .sw-main-event .swiper-button-prev {
 }
 .sw-main-event .swiper-button-next {
