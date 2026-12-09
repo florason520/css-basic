@@ -9,17 +9,28 @@
      → 반응형에서 @media 안에서 변수 하나만 바꾸면 돼요.
    ========================================================= */
 
+
 /* Swiper 기본 화살표 svg 채움 초기화 (Swiper CSS가 fill: currentColor를 넣어요) */
 .swiper-button-prev svg,
 .swiper-button-next svg {
   fill: none;
 }
 
+
 /* ---------------------------------------------------------
    [원자] 작은 원형 화살표 버튼 (원본 .btn_pg_icon_full_xs)
    쓰는 곳: AI · 여행 코스 · 색다른 주제 · 축제 · 이벤트
    크기 바꾸기: 부모 영역에서 --btn-size 변수만 바꿔요 (예: .sw-ai .page-btn { --btn-size: 40px; })
    --------------------------------------------------------- */
+.section-title {
+  font-size: var(--fs-section);
+  /* font-weight: var(--fw-extrabold); */
+  line-height: var(--lh-title);
+  letter-spacing: var(--ls-base);
+}
+.section-title strong {
+  font-weight: var(--fw-extrabold);
+}
 .btn-pg-icon-full-xs {
   display: flex;
   align-items: center;
@@ -30,6 +41,7 @@
   border-radius: var(--radius-full);
   background-color: var(--color-white);
 }
+
 
 /* [원자] 화살표 아이콘 (원본 .icon_pg_chevron_xs): 16 상자 안에 svg 14, 회전은 svg에 */
 .icon-pg-chevron-xs {
@@ -54,6 +66,7 @@
   transform: rotate(-90deg);
 }
 
+
 /* ---------------------------------------------------------
    [분자] 숫자 + 진행 막대 (원본 .custom_pagination_progressbar)
    쓰는 곳: 색다른 주제 · 축제 · 이벤트
@@ -71,7 +84,9 @@
   border-radius: var(--radius-full);
   padding: 0 9px;
   font-size: 15px;
-  font-weight: var(--fw-semibold); /* 원본 700 — 가변 글꼴이라 모양만 맞춤 (글꼴 정리 때) */
+  font-weight: var(
+    --fw-semibold
+  ); /* 원본 700 — 가변 글꼴이라 모양만 맞춤 (글꼴 정리 때) */
   line-height: 29px;
   letter-spacing: normal;
   text-align: center;
@@ -99,6 +114,7 @@
   border-radius: var(--radius-full);
 }
 
+
 /* ---------------------------------------------------------
    [분자] 더보기 링크 (원본 .more_view) — 글자 + 아이콘
    쓰는 곳: 축제 · 이벤트 — 위치(absolute, right, top)는 영역에서
@@ -109,7 +125,9 @@
   align-items: center;
   gap: var(--space-1);
   font-size: 18px;
-  font-weight: var(--fw-semibold); /* 원본 700 — 가변 글꼴이라 모양만 맞춤 (글꼴 정리 때) */
+  font-weight: var(
+    --fw-semibold
+  ); /* 원본 700 — 가변 글꼴이라 모양만 맞춤 (글꼴 정리 때) */
   line-height: 24px;
   letter-spacing: normal;
   color: #717171;
@@ -132,6 +150,7 @@
 .more-view .icon-pg-chevron-md.rt svg {
   transform: rotate(-90deg);
 }
+
 
 /* ---------------------------------------------------------
    [유기체] 카드 — 사진 + (이름표) + 제목 + 날짜
@@ -175,6 +194,7 @@
   color: var(--color-gray-70);
 }
 
+
 /* [원자] 이름표 (원본 .img em) — 이벤트 미션에서 채워요 */
 .card-badge {
   position: absolute;
@@ -183,7 +203,7 @@
   display: inline-flex;
   height: 24px;
   padding: 0 6px;
-  border-top-right-radius: 0 3px 0 0;
+  border-radius: 0 3px 0 0;
   font-size: var(--fs-sm);
   font-weight: var(--fw-semibold);
   line-height: 24px;
@@ -195,9 +215,10 @@
   background-color: var(--color-gray-70);
 }
 
+
 /* 변형: 흰 상자 카드 (원본 .main_event .swiper-slide a) — 이벤트 미션에서 채워요 */
 .card-boxed {
-   height: 407px;
+  height: 407px;
   background-color: var(--color-white);
   border-radius: var(--radius-md);
   filter: drop-shadow(0 0 5px rgba(26, 26, 26, 0.08));
@@ -205,12 +226,11 @@
 .card-boxed:hover {
   filter: drop-shadow(0 0 5px rgba(26, 26, 26, 0.2));
 }
-.card-boxed .card-img{
+.card-boxed .card-img {
   border-radius: var(--radius-md) var(--radius-md) 0 0;
 }
-.card-boxed .card-title {
-    padding: 0 20px;
-}
+.card-boxed .card-title,
 .card-boxed .card-date {
-    padding: 0 20px;
+  padding: 0 20px;
 }
+
